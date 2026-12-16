@@ -1,0 +1,140 @@
+# ============================================================
+# Multilingual file for the certimate TOS 7 Docker
+# application. File name MUST be: certimate.lang
+# 26 languages per guide 8.5.1. Sections not translated are
+# filled with the English text (allowed by guide 9.2 / 8.5.3).
+# __PUBLISHER__ is replaced by tos_pipeline.py at build time.
+# Admin password is generated on first start: LAN-only
+# disclosure in all 26 languages.
+# ============================================================
+
+
+[zh-cn]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate 是一款开源证书管理工具，可自动获取、续订和部署 ACME 证书（例如来自 Let's Encrypt 的证书），并将其推送到您的服务器和 DNS 服务商。基于官方 certimate/certimate Docker Hub 镜像（v0.4.40；MIT）原样打包，在您的 TerraMaster NAS 上的单个容器中运行，地址为 http://<NAS>:19361（容器内 8090）。证书、部署设置和账户数据仅保存在本 NAS 应用数据文件夹中，以 PocketBase SQLite 文件形式存储，本软件包不会将其发送到任何地方。首次启动时生成的密码保存在应用数据文件夹的 admin-password.txt（权限 600）中；请以 admin@certimate.fun 和该密码登录，随后在 Settings 中修改密码。证书请求仅发往您配置的 ACME 机构和 DNS API；在您添加证书之前，不会向任何地方发送数据。纯 HTTP。首次下载约 41 MB，数秒内启动。"
+
+[zh-hk]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate 是一款開源證書管理工具，可自動獲取、續訂和部署 ACME 證書（例如來自 Let's Encrypt 的證書），並將其推送到您的伺服器和 DNS 服務商。基於官方 certimate/certimate Docker Hub 映像（v0.4.40；MIT）原樣打包，在您的 TerraMaster NAS 上的單個容器中運行，地址為 http://<NAS>:19361（容器內 8090）。證書、部署設定和賬戶數據僅保存在本 NAS 應用數據文件夾中，以 PocketBase SQLite 文件形式存儲，本軟件包不會將其發送到任何地方。首次啟動時生成的密碼保存在應用數據文件夾的 admin-password.txt（權限 600）中；請以 admin@certimate.fun 和該密碼登錄，隨後在 Settings 中修改密碼。證書請求僅發往您配置的 ACME 機構和 DNS API；在您添加證書之前，不會向任何地方發送數據。純 HTTP。首次下載約 41 MB，數秒內啟動。"
+
+[en-us]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate is an open-source certificate manager that automatically obtains, renews and deploys ACME certificates (for example from Let's Encrypt) and pushes them to your servers and DNS providers. Packaged unmodified from the official certimate/certimate Docker Hub image (v0.4.40; MIT) in a single container on your TerraMaster NAS at http://<NAS>:19361 (8090 in the container). Certificates, deployment settings and account data are stored only in the app data folder on this NAS as PocketBase SQLite files, never sent anywhere by this package. Sign in as admin@certimate.fun with the password generated on first start and saved in the app data folder as admin-password.txt (mode 600); change it in Settings after signing in. Certificate requests go only to the ACME provider and DNS APIs you configure; nothing is sent anywhere until you add a certificate. Plain HTTP. First download about 41 MB; starts in a few seconds."
+
+[ko-kr]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate는 ACME 인증서(예: Let's Encrypt)를 자동으로 발급·갱신·배포하고 서버와 DNS 제공업체로 푸시하는 오픈소스 인증서 관리자입니다. 공식 certimate/certimate Docker Hub 이미지(v0.4.40, MIT)를 수정 없이 TerraMaster NAS의 단일 컨테이너로 패키징했습니다. 주소는 http://<NAS>:19361(컨테이너 내부 8090)입니다. 인증서, 배포 설정, 계정 데이터는 이 NAS의 앱 데이터 폴더에 PocketBase SQLite 파일로만 저장되며 이 패키지가 어디로도 보내지 않습니다. 첫 시작 시 생성된 비밀번호는 앱 데이터 폴더에 admin-password.txt(권한 600)로 저장됩니다. admin@certimate.fun으로 로그인한 뒤 Settings에서 비밀번호를 변경하세요. 인증서 요청은 사용자가 구성한 ACME 제공업체와 DNS API로만 전송되며, 인증서를 추가하기 전에는 어디로도 아무것도 보내지 않습니다. 일반 HTTP입니다. 첫 다운로드는 약 41MB이며 몇 초 만에 시작됩니다."
+
+[ja-jp]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "CertimateはACME証明書（Let's Encryptなど）を自動取得・更新・デプロイし、サーバーやDNSプロバイダーへ配布するオープンソースの証明書管理ツールです。公式のcertimate/certimate Docker Hubイメージ（v0.4.40、MIT）を未改変で、TerraMaster NAS上の単一コンテナとしてパッケージ化しました。http://<NAS>:19361（コンテナ内8090）で利用できます。証明書、デプロイ設定、アカウントデータはこのNASのアプリデータフォルダ内にPocketBaseのSQLiteファイルとしてのみ保存され、このパッケージが外部へ送ることはありません。管理者パスワードは初回起動時に生成され、アプリデータフォルダにadmin-password.txt（権限600）として保存されます。admin@certimate.funでサインインし、Settingsでパスワードを変更してください。証明書の要求は、ユーザーが設定したACMEプロバイダーとDNS APIにのみ送信され、証明書を追加するまではどこへも何も送信されません。平文HTTPです。初回ダウンロードは約41 MBで、数秒で起動します。"
+
+[de-de]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate ist ein quelloffener Zertifikatsmanager, der ACME-Zertifikate (zum Beispiel von Let's Encrypt) automatisch bezieht, erneuert und bereitstellt und sie an Ihre Server und DNS-Anbieter überträgt. Unverändert aus dem offiziellen Docker-Hub-Image certimate/certimate (v0.4.40; MIT) in einem einzigen Container auf Ihrem TerraMaster NAS paketiert, unter http://<NAS>:19361 (8090 im Container). Zertifikate, Bereitstellungseinstellungen und Kontodaten werden nur im App-Datenordner auf diesem NAS als PocketBase-SQLite-Dateien gespeichert und von diesem Paket nirgendwohin gesendet. Melden Sie sich als admin@certimate.fun mit dem Passwort an, das beim ersten Start erzeugt und im App-Datenordner als admin-password.txt (Modus 600) gespeichert wird; ändern Sie es nach der Anmeldung unter Settings. Zertifikatsanfragen gehen nur an den von Ihnen eingerichteten ACME-Anbieter und die DNS-APIs; bis Sie ein Zertifikat hinzufügen, wird nichts gesendet. Unverschlüsseltes HTTP. Erster Download ca. 41 MB; startet in wenigen Sekunden."
+
+[fr-fr]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate est un gestionnaire de certificats open source qui obtient, renouvelle et déploie automatiquement les certificats ACME (par exemple de Let's Encrypt) et les envoie vers vos serveurs et fournisseurs DNS. Empaqueté sans modification à partir de l'image Docker Hub officielle certimate/certimate (v0.4.40 ; MIT) dans un seul conteneur sur votre NAS TerraMaster, à l'adresse http://<NAS>:19361 (8090 dans le conteneur). Les certificats, les paramètres de déploiement et les données de compte sont stockés uniquement dans le dossier de données de l'application sur ce NAS, sous forme de fichiers SQLite PocketBase, et ne sont jamais envoyés ailleurs par ce paquet. Connectez-vous en tant qu'admin@certimate.fun avec le mot de passe généré au premier démarrage et enregistré dans le dossier de données sous admin-password.txt (mode 600) ; changez-le dans Settings après la connexion. Les demandes de certificat ne partent que vers le fournisseur ACME et les API DNS que vous configurez ; rien n'est envoyé tant que vous n'ajoutez pas de certificat. HTTP en clair. Premier téléchargement d'environ 41 Mo ; démarre en quelques secondes."
+
+[it-it]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate è un gestore di certificati open source che ottiene, rinnova e distribuisce automaticamente i certificati ACME (ad esempio di Let's Encrypt) e li invia ai tuoi server e provider DNS. Impacchettato senza modifiche dall'immagine Docker Hub ufficiale certimate/certimate (v0.4.40; MIT) in un unico contenitore sul tuo NAS TerraMaster, all'indirizzo http://<NAS>:19361 (8090 nel contenitore). Certificati, impostazioni di distribuzione e dati dell'account sono memorizzati solo nella cartella dati dell'app su questo NAS, come file SQLite di PocketBase, e non vengono mai inviati altrove da questo pacchetto. Accedi come admin@certimate.fun con la password generata al primo avvio e salvata nella cartella dati come admin-password.txt (modalità 600); cambiala in Settings dopo l'accesso. Le richieste di certificato vanno solo al provider ACME e alle API DNS che configuri; finché non aggiungi un certificato non viene inviato nulla. HTTP in chiaro. Primo download di circa 41 MB; si avvia in pochi secondi."
+
+[es-es]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate es un gestor de certificados de código abierto que obtiene, renueva y despliega automáticamente certificados ACME (por ejemplo, de Let's Encrypt) y los envía a tus servidores y proveedores de DNS. Empaquetado sin modificar desde la imagen oficial de Docker Hub certimate/certimate (v0.4.40; MIT) en un solo contenedor en tu NAS TerraMaster, en http://<NAS>:19361 (8090 dentro del contenedor). Los certificados, los ajustes de despliegue y los datos de la cuenta se guardan solo en la carpeta de datos de la aplicación en este NAS, como archivos SQLite de PocketBase, y este paquete nunca los envía a ningún sitio. Inicia sesión como admin@certimate.fun con la contraseña generada en el primer arranque y guardada en la carpeta de datos como admin-password.txt (modo 600); cámbiala en Settings después de iniciar sesión. Las solicitudes de certificado solo van al proveedor ACME y a las API de DNS que configures; no se envía nada hasta que añadas un certificado. HTTP sin cifrar. Primera descarga de unos 41 MB; arranca en pocos segundos."
+
+[hu-hu]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "A Certimate nyílt forráskódú tanúsítványkezelő, amely automatikusan beszerzi, megújítja és telepíti az ACME-tanúsítványokat (például a Let's Encrypttől), majd továbbítja őket a szervereire és DNS-szolgáltatóihoz. Módosítás nélkül csomagolva a hivatalos certimate/certimate Docker Hub-képből (v0.4.40; MIT), egyetlen tárolóban a TerraMaster NAS-on, a http://<NAS>:19361 címen (8090 a tárolóban). A tanúsítványok, a telepítési beállítások és a fiókadatok csak ezen a NAS-on, az alkalmazás adatmappájában, PocketBase SQLite-fájlokként tárolódnak, és ez a csomag sehová sem küldi el őket. Jelentkezzen be admin@certimate.fun néven az első indításkor generált, az adatmappában admin-password.txt néven (600-as módban) mentett jelszóval; bejelentkezés után változtassa meg a Settings menüben. A tanúsítványkérelmek csak az Ön által beállított ACME-szolgáltatóhoz és DNS API-khoz mennek; amíg nem ad hozzá tanúsítványt, semmi sem kerül elküldésre. Titkosítatlan HTTP. Az első letöltés körülbelül 41 MB; néhány másodperc alatt elindul."
+
+[pl-pl]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate to otwarty menedżer certyfikatów, który automatycznie pobiera, odnawia i wdraża certyfikaty ACME (na przykład od Let's Encrypt) oraz wysyła je na Twoje serwery i do dostawców DNS. Spakowany bez modyfikacji z oficjalnego obrazu Docker Hub certimate/certimate (v0.4.40; MIT) w jednym kontenerze na Twoim NAS TerraMaster, pod adresem http://<NAS>:19361 (8090 w kontenerze). Certyfikaty, ustawienia wdrażania i dane konta są przechowywane wyłącznie w folderze danych aplikacji na tym NAS, jako pliki SQLite PocketBase, i nigdy nie są wysyłane nigdzie przez ten pakiet. Zaloguj się jako admin@certimate.fun przy użyciu hasła wygenerowanego przy pierwszym uruchomieniu i zapisanego w folderze danych jako admin-password.txt (tryb 600); po zalogowaniu zmień je w Settings. Żądania certyfikatów trafiają wyłącznie do skonfigurowanego przez Ciebie dostawcy ACME i API DNS; dopóki nie dodasz certyfikatu, nic nie jest wysyłane. Zwykły HTTP. Pierwsze pobranie ok. 41 MB; uruchamia się w kilka sekund."
+
+[tr-tr]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate, ACME sertifikalarını (örneğin Let's Encrypt) otomatik olarak alan, yenileyen ve dağıtan, bunları sunucularınıza ve DNS sağlayıcılarınıza gönderen açık kaynaklı bir sertifika yöneticisidir. Resmi certimate/certimate Docker Hub görüntüsünden (v0.4.40; MIT) değiştirilmeden, TerraMaster NAS'ınızda tek bir kapsayıcı olarak paketlenmiştir: http://<NAS>:19361 (kapsayıcı içinde 8090). Sertifikalar, dağıtım ayarları ve hesap verileri yalnızca bu NAS'taki uygulama veri klasöründe PocketBase SQLite dosyaları olarak saklanır ve bu paket tarafından hiçbir yere gönderilmez. İlk başlatmada oluşturulup uygulama veri klasörüne admin-password.txt (kip 600) olarak kaydedilen parolayla admin@certimate.fun olarak oturum açın; oturum açtıktan sonra Settings bölümünden değiştirin. Sertifika istekleri yalnızca yapılandırdığınız ACME sağlayıcısına ve DNS API'lerine gider; sertifika ekleyene kadar hiçbir yere hiçbir şey gönderilmez. Düz HTTP. İlk indirme yaklaşık 41 MB; birkaç saniyede başlar."
+
+[ru-ru]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate — менеджер сертификатов с открытым исходным кодом, который автоматически получает, продлевает и развёртывает ACME-сертификаты (например, от Let's Encrypt) и отправляет их на ваши серверы и DNS-провайдерам. Упакован без изменений из официального образа Docker Hub certimate/certimate (v0.4.40; MIT) в одном контейнере на вашем NAS TerraMaster по адресу http://<NAS>:19361 (8090 внутри контейнера). Сертификаты, настройки развёртывания и данные учётной записи хранятся только в папке данных приложения на этом NAS в виде файлов SQLite PocketBase и никогда никуда не отправляются этим пакетом. Войдите как admin@certimate.fun с паролем, созданным при первом запуске и сохранённым в папке данных как admin-password.txt (режим 600); после входа смените его в Settings. Запросы сертификатов идут только к настроенному вами ACME-провайдеру и DNS API; пока вы не добавите сертификат, ничего никуда не отправляется. Обычный HTTP. Первая загрузка около 41 МБ; запускается за несколько секунд."
+
+[pt-pt]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "O Certimate é um gestor de certificados de código aberto que obtém, renova e implementa automaticamente certificados ACME (por exemplo, da Let's Encrypt) e os envia para os seus servidores e fornecedores de DNS. Empacotado sem modificações a partir da imagem oficial do Docker Hub certimate/certimate (v0.4.40; MIT) num único contentor no seu NAS TerraMaster, em http://<NAS>:19361 (8090 dentro do contentor). Os certificados, as definições de implementação e os dados da conta ficam guardados apenas na pasta de dados da aplicação neste NAS, como ficheiros SQLite do PocketBase, e nunca são enviados para lado nenhum por este pacote. Inicie sessão como admin@certimate.fun com a palavra-passe gerada no primeiro arranque e guardada na pasta de dados como admin-password.txt (modo 600); altere-a em Settings depois de iniciar sessão. Os pedidos de certificado só vão para o fornecedor ACME e as API de DNS que configurar; nada é enviado até adicionar um certificado. HTTP simples. Primeira transferência de cerca de 41 MB; arranca em poucos segundos."
+
+[cs-cz]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate je open source správce certifikátů, který automaticky získává, obnovuje a nasazuje ACME certifikáty (například od Let's Encrypt) a odesílá je na vaše servery a poskytovatelům DNS. Zabalený beze změn z oficiálního obrazu Docker Hub certimate/certimate (v0.4.40; MIT) v jediném kontejneru na vašem NAS TerraMaster, na adrese http://<NAS>:19361 (8090 v kontejneru). Certifikáty, nastavení nasazení a údaje o účtu se ukládají pouze do datové složky aplikace na tomto NAS, jako soubory SQLite PocketBase, a tento balíček je nikam neodesílá. Přihlaste se jako admin@certimate.fun heslem vygenerovaným při prvním spuštění a uloženým v datové složce jako admin-password.txt (režim 600); po přihlášení je změňte v Settings. Žádosti o certifikát směřují pouze k vámi nastavenému poskytovateli ACME a DNS API; dokud nepřidáte certifikát, nic se nikam neodesílá. Prosté HTTP. První stažení asi 41 MB; spustí se během několika sekund."
+
+[da-dk]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate er en open source-certifikatmanager, der automatisk henter, fornyer og udruller ACME-certifikater (for eksempel fra Let's Encrypt) og sender dem til dine servere og DNS-udbydere. Pakket uændret fra det officielle Docker Hub-image certimate/certimate (v0.4.40; MIT) i en enkelt container på dit TerraMaster NAS, på http://<NAS>:19361 (8090 i containeren). Certifikater, udrulningsindstillinger og kontodata gemmes kun i appens datamappe på dette NAS, som PocketBase-SQLite-filer, og sendes aldrig nogen steder hen af denne pakke. Log ind som admin@certimate.fun med den adgangskode, der genereres ved første start og gemmes i datamappen som admin-password.txt (tilstand 600); skift den under Settings efter login. Certifikatanmodninger går kun til den ACME-udbyder og de DNS-API'er, du konfigurerer; der sendes intet, før du tilføjer et certifikat. Almindelig HTTP. Første download ca. 41 MB; starter på få sekunder."
+
+[nl-nl]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate is een open-source certificaatbeheerder die ACME-certificaten (bijvoorbeeld van Let's Encrypt) automatisch verkrijgt, vernieuwt en uitrolt en ze naar je servers en DNS-providers stuurt. Ongewijzigd verpakt uit de officiële Docker Hub-image certimate/certimate (v0.4.40; MIT) in één container op je TerraMaster NAS, op http://<NAS>:19361 (8090 in de container). Certificaten, uitrolinstellingen en accountgegevens worden alleen opgeslagen in de app-datamap op deze NAS, als PocketBase-SQLite-bestanden, en door dit pakket nergens naartoe verzonden. Meld je aan als admin@certimate.fun met het wachtwoord dat bij de eerste start wordt gegenereerd en in de app-datamap als admin-password.txt (modus 600) wordt opgeslagen; wijzig het na aanmelding onder Settings. Certificaataanvragen gaan alleen naar de ACME-provider en DNS-API's die je instelt; er wordt niets verzonden totdat je een certificaat toevoegt. Gewone HTTP. Eerste download ongeveer 41 MB; start binnen enkele seconden."
+
+[nb-no]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate er en åpen kildekode-sertifikatbehandler som automatisk henter, fornyer og distribuerer ACME-sertifikater (for eksempel fra Let's Encrypt) og sender dem til serverne og DNS-leverandørene dine. Pakket uendret fra det offisielle Docker Hub-bildet certimate/certimate (v0.4.40; MIT) i én enkelt container på din TerraMaster NAS, på http://<NAS>:19361 (8090 i containeren). Sertifikater, distribusjonsinnstillinger og kontodata lagres bare i appens datamappe på denne NAS-en, som PocketBase SQLite-filer, og sendes aldri noe sted av denne pakken. Logg inn som admin@certimate.fun med passordet som genereres ved første oppstart og lagres i datamappen som admin-password.txt (modus 600); endre det i Settings etter innlogging. Sertifikatforespørsler går bare til ACME-leverandøren og DNS-API-ene du konfigurerer; ingenting sendes før du legger til et sertifikat. Vanlig HTTP. Første nedlasting ca. 41 MB; starter på få sekunder."
+
+[sv-se]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate är en certifikathanterare med öppen källkod som automatiskt hämtar, förnyar och distribuerar ACME-certifikat (till exempel från Let's Encrypt) och skickar dem till dina servrar och DNS-leverantörer. Paketerad omodifierad från den officiella Docker Hub-avbildningen certimate/certimate (v0.4.40; MIT) i en enda container på din TerraMaster NAS, på http://<NAS>:19361 (8090 i containern). Certifikat, distributionsinställningar och kontodata lagras endast i appens datamapp på denna NAS, som PocketBase SQLite-filer, och skickas aldrig någonstans av detta paket. Logga in som admin@certimate.fun med lösenordet som genereras vid första starten och sparas i datamappen som admin-password.txt (läge 600); ändra det i Settings efter inloggning. Certifikatförfrågningar går bara till den ACME-leverantör och de DNS-API:er du konfigurerar; ingenting skickas förrän du lägger till ett certifikat. Vanlig HTTP. Första nedladdningen ca 41 MB; startar på några sekunder."
+
+[el-gr]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Το Certimate είναι ένας διαχειριστής πιστοποιητικών ανοιχτού κώδικα που λαμβάνει, ανανεώνει και αναπτύσσει αυτόματα πιστοποιητικά ACME (για παράδειγμα από το Let's Encrypt) και τα στέλνει στους διακομιστές και τους παρόχους DNS σας. Συσκευασμένο χωρίς τροποποιήσεις από την επίσημη εικόνα Docker Hub certimate/certimate (v0.4.40· MIT) σε ένα μόνο container στο TerraMaster NAS σας, στη διεύθυνση http://<NAS>:19361 (8090 μέσα στο container). Τα πιστοποιητικά, οι ρυθμίσεις ανάπτυξης και τα δεδομένα λογαριασμού αποθηκεύονται μόνο στον φάκελο δεδομένων της εφαρμογής σε αυτό το NAS, ως αρχεία SQLite του PocketBase, και δεν αποστέλλονται πουθενά από αυτό το πακέτο. Συνδεθείτε ως admin@certimate.fun με τον κωδικό που δημιουργείται κατά την πρώτη εκκίνηση και αποθηκεύεται στον φάκελο δεδομένων ως admin-password.txt (λειτουργία 600)· αλλάξτε τον στο Settings μετά τη σύνδεση. Οι αιτήσεις πιστοποιητικών πηγαίνουν μόνο στον πάροχο ACME και στα API DNS που διαμορφώνετε· τίποτα δεν αποστέλλεται μέχρι να προσθέσετε ένα πιστοποιητικό. Απλό HTTP. Πρώτη λήψη περίπου 41 MB· ξεκινά σε λίγα δευτερόλεπτα."
+
+[ro-ro]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate este un manager de certificate open source care obține, reînnoiește și implementează automat certificate ACME (de exemplu, de la Let's Encrypt) și le trimite către serverele și furnizorii dvs. DNS. Împachetat nemodificat din imaginea oficială Docker Hub certimate/certimate (v0.4.40; MIT) într-un singur container pe NAS-ul dvs. TerraMaster, la http://<NAS>:19361 (8090 în container). Certificatele, setările de implementare și datele contului sunt stocate doar în dosarul de date al aplicației de pe acest NAS, ca fișiere SQLite PocketBase, și nu sunt trimise nicăieri de acest pachet. Autentificați-vă ca admin@certimate.fun cu parola generată la prima pornire și salvată în dosarul de date ca admin-password.txt (mod 600); schimbați-o în Settings după autentificare. Cererile de certificat merg numai către furnizorul ACME și API-urile DNS pe care le configurați; nimic nu este trimis până nu adăugați un certificat. HTTP simplu. Prima descărcare circa 41 MB; pornește în câteva secunde."
+
+[th-th]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate เป็นเครื่องมือจัดการใบรับรองแบบโอเพนซอร์สที่ขอ ต่ออายุ และติดตั้งใบรับรอง ACME (เช่น จาก Let's Encrypt) โดยอัตโนมัติ และส่งไปยังเซิร์ฟเวอร์และผู้ให้บริการ DNS ของคุณ บรรจุโดยไม่แก้ไขจากอิมเมจ Docker Hub อย่างเป็นทางการ certimate/certimate (v0.4.40; MIT) ในคอนเทนเนอร์เดียวบน TerraMaster NAS ของคุณที่ http://<NAS>:19361 (8090 ในคอนเทนเนอร์) ใบรับรอง การตั้งค่าการติดตั้ง และข้อมูลบัญชีจะถูกเก็บไว้เฉพาะในโฟลเดอร์ข้อมูลแอปบน NAS นี้เป็นไฟล์ SQLite ของ PocketBase และจะไม่ถูกส่งไปที่ใดโดยแพ็คเกจนี้ เข้าสู่ระบบเป็น admin@certimate.fun ด้วยรหัสผ่านที่สร้างขึ้นเมื่อเริ่มครั้งแรกและบันทึกไว้ในโฟลเดอร์ข้อมูลแอปเป็น admin-password.txt (โหมด 600) เปลี่ยนรหัสผ่านใน Settings หลังเข้าสู่ระบบ คำขอใบรับรองจะส่งไปยังผู้ให้บริการ ACME และ API ของ DNS ที่คุณกำหนดค่าเท่านั้น จะไม่มีการส่งข้อมูลใด ๆ จนกว่าคุณจะเพิ่มใบรับรอง HTTP ธรรมดา ดาวน์โหลดครั้งแรกประมาณ 41 MB เริ่มทำงานภายในไม่กี่วินาที"
+
+[vi-vn]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate là trình quản lý chứng chỉ mã nguồn mở, tự động lấy, gia hạn và triển khai chứng chỉ ACME (ví dụ từ Let's Encrypt) rồi đẩy chúng tới máy chủ và nhà cung cấp DNS của bạn. Được đóng gói nguyên vẹn từ image Docker Hub chính thức certimate/certimate (v0.4.40; MIT) trong một container duy nhất trên NAS TerraMaster của bạn, tại http://<NAS>:19361 (8090 trong container). Chứng chỉ, cài đặt triển khai và dữ liệu tài khoản chỉ được lưu trong thư mục dữ liệu của ứng dụng trên NAS này, dưới dạng tệp SQLite của PocketBase, và không bao giờ bị gói này gửi đi đâu cả. Đăng nhập với tên admin@certimate.fun bằng mật khẩu được tạo khi khởi động lần đầu và lưu trong thư mục dữ liệu dưới tên admin-password.txt (chế độ 600); đổi mật khẩu trong Settings sau khi đăng nhập. Yêu cầu chứng chỉ chỉ được gửi tới nhà cung cấp ACME và API DNS mà bạn cấu hình; không có gì được gửi đi cho đến khi bạn thêm chứng chỉ. HTTP thường. Tải xuống lần đầu khoảng 41 MB; khởi động trong vài giây."
+
+[id-id]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate adalah pengelola sertifikat sumber terbuka yang secara otomatis memperoleh, memperbarui, dan menerapkan sertifikat ACME (misalnya dari Let's Encrypt) serta mengirimkannya ke server dan penyedia DNS Anda. Dikemas tanpa perubahan dari image Docker Hub resmi certimate/certimate (v0.4.40; MIT) dalam satu container di NAS TerraMaster Anda, di http://<NAS>:19361 (8090 di dalam container). Sertifikat, pengaturan penerapan, dan data akun hanya disimpan di folder data aplikasi pada NAS ini, sebagai berkas SQLite PocketBase, dan tidak pernah dikirim ke mana pun oleh paket ini. Masuk sebagai admin@certimate.fun dengan kata sandi yang dibuat saat pertama kali dijalankan dan disimpan di folder data aplikasi sebagai admin-password.txt (mode 600); ubah kata sandi itu di Settings setelah masuk. Permintaan sertifikat hanya dikirim ke penyedia ACME dan API DNS yang Anda konfigurasikan; tidak ada yang dikirim sampai Anda menambahkan sertifikat. HTTP biasa. Unduhan pertama sekitar 41 MB; mulai dalam beberapa detik."
+
+[ar-sa]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate هو مدير شهادات مفتوح المصدر يقوم تلقائيًا بالحصول على شهادات ACME (على سبيل المثال من Let's Encrypt) وتجديدها ونشرها وإرسالها إلى خوادمك ومزودي DNS. معبأ دون تعديل من صورة Docker Hub الرسمية certimate/certimate (الإصدار 0.4.40؛ MIT) في حاوية واحدة على جهاز TerraMaster NAS الخاص بك، على العنوان http://<NAS>:19361 (8090 داخل الحاوية). تُحفظ الشهادات وإعدادات النشر وبيانات الحساب فقط في مجلد بيانات التطبيق على هذا الجهاز، كملفات SQLite الخاصة بـ PocketBase، ولا يرسلها هذا الحزمة إلى أي مكان أبدًا. سجّل الدخول باسم admin@certimate.fun باستخدام كلمة المرور التي يتم إنشاؤها عند التشغيل الأول وتُحفظ في مجلد بيانات التطبيق باسم admin-password.txt (الوضع 600)؛ غيّرها في Settings بعد تسجيل الدخول. تذهب طلبات الشهادات فقط إلى مزود ACME وواجهات DNS التي تقوم بتكوينها؛ ولا يتم إرسال أي شيء حتى تضيف شهادة. HTTP عادي. التنزيل الأول حوالي 41 ميغابايت؛ يبدأ خلال ثوانٍ قليلة."
+
+[he-il]
+name = "Certimate"
+auth = "__PUBLISHER__"
+descript = "Certimate הוא מנהל אישורים בקוד פתוח שמקבל, מחדש ופורס באופן אוטומטי אישורי ACME (למשל מ־Let's Encrypt) ושולח אותם לשרתים ולספקי ה־DNS שלכם. נארז ללא שינוי מתמונת Docker Hub הרשמית certimate/certimate (גרסה 0.4.40; MIT) במכולה אחת ב־TerraMaster NAS שלכם, בכתובת http://<NAS>:19361 (8090 בתוך המכולה). אישורים, הגדרות פריסה ונתוני חשבון נשמרים רק בתיקיית נתוני האפליקציה ב־NAS זה, כקבצי SQLite של PocketBase, ולעולם אינם נשלחים לשום מקום על ידי חבילה זו. התחברו כ־admin@certimate.fun עם הסיסמה שנוצרת בהפעלה הראשונה ונשמרת בתיקיית הנתונים כ־admin-password.txt (מצב 600); החליפו אותה ב־Settings לאחר ההתחברות. בקשות אישורים נשלחות רק לספק ה־ACME ול־API-ים של ה־DNS שאתם מגדירים; דבר אינו נשלח עד שתוסיפו אישור. HTTP רגיל. ההורדה הראשונה כ־41 MB; מתחילה תוך שניות ספורות."
