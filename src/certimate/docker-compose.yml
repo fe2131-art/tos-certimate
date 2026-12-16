@@ -1,0 +1,81 @@
+version: "3.8"
+
+services:
+  __APP_ID__:
+    # Certimate 0.4.40: ACME certificate manager (automatic
+    # obtain / renew / deploy, PocketBase embedded). Packaged
+    # unmodified from the official certimate/certimate Docker
+    # Hub image, version pinned 0.4.40 for amd64 and arm64
+    # (verified from the Docker Hub API: amd64
+    # sha256:e01d7b21864e..., arm64 sha256:3ecbe7a1df8e...),
+    # not latest. Licence: MIT (upstream LICENSE bundled
+    # verbatim as upstream-LICENSE.txt). This package is not
+    # affiliated with or endorsed by the Certimate project
+    # (certimate-go).
+    image: certimate/certimate:v0.4.40
+    container_name: __APP_ID__
+    restart: unless-stopped
+    # Web UI only: <NAS>:19361 (8090 inside the container, the
+    # only published port). Plain HTTP, so keep port 19361 on a
+    # trusted LAN only and never expose it directly to the
+    # internet (see the .lang).
+    ports:
+      - "19361:8090"
+    # App data folder: /app/pb_data is PocketBase's data
+    # directory (SQLite database, accounts, certificates,
+    # settings). One volume holds everything, so a restart
+    # keeps all data.
+    volumes:
+      - /Volume1/DockerAppData/__APP_ID__/data:/app/pb_data
+    # Non-root by design: the image ships no USER directive
+    # and would run as root by default, so this package runs
+    # it as 1000:1000. The only write target is /app/pb_data,
+    # which the TOS installer chowns to UID 1000. No root
+    # phase exists at any point and no root exemption is needed.
+    user: "1000:1000"
+    # Entrypoint wrapper (filegator pattern): on first start,
+    # generate the admin password (32 alphanumeric chars) and
+    # store it as /app/pb_data/admin-password.txt (mode 600,
+    # never printed to the log), then hand it to the server
+    # through the upstream-supported CERTIMATE_ADMIN_PASSWORD
+    # variable, which the v0.4.0 init migration only reads
+    # while no superuser record exists yet. Upstream would
+    # otherwise create the fixed default admin
+    # admin@certimate.fun / 1234567890; with this wrapper that
+    # default password never works. On later starts the stored
+    # value is reused, so a password the admin changed in
+    # Settings is never reset by this package. To rotate it,
+    # stop the app, delete admin-password.txt, change the
+    # password in Settings first if the current one is known,
+    # and start the app again. The admin username stays
+    # admin@certimate.fun (an identifier, not a secret).
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -e
+        if [ ! -s /app/pb_data/admin-password.txt ]; then
+          umask 077
+          tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 32 > /app/pb_data/admin-password.txt.tmp
+          chmod 600 /app/pb_data/admin-password.txt.tmp
+          mv /app/pb_data/admin-password.txt.tmp /app/pb_data/admin-password.txt
+        fi
+        CERTIMATE_ADMIN_USERNAME=admin@certimate.fun
+        CERTIMATE_ADMIN_PASSWORD=$(cat /app/pb_data/admin-password.txt)
+        export CERTIMATE_ADMIN_USERNAME CERTIMATE_ADMIN_PASSWORD
+        exec ./certimate serve --http 0.0.0.0:8090
+    # Healthcheck: the image ships no HEALTHCHECK, so this
+    # package probes the web UI root with the image's own
+    # busybox wget. It answers 200 once the server is up; it
+    # needs no account.
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8090/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+x-app-meta:
+  web:
+    port: 19361
+    protocol: http
